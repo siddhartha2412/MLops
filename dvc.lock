@@ -1,0 +1,176 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: data/raw/yellow_tripdata_2025-01.csv
+      hash: md5
+      md5: f704b848bb14986084d8396886d0d2c5
+      size: 406943311
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: c9504d5ae92b46674993d799884f3c9d
+      size: 2646
+    outs:
+    - path: data/ingested/nyc_taxi.parquet
+      hash: md5
+      md5: 6470cf56f1287872d7c1f4f5c9071863
+      size: 38319746
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/ingested/nyc_taxi.parquet
+      hash: md5
+      md5: 6470cf56f1287872d7c1f4f5c9071863
+      size: 38319746
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: d70e1e835dc330c38a676ca43cfbc6d7
+      size: 1601
+    params:
+      params.yaml:
+        random_state: 42
+        sample_size: 20000
+        test_size: 0.2
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 47cda59a6d256f4e00ef277e8b6b0784
+      size: 232674
+    - path: data/processed/train.csv
+      hash: md5
+      md5: f8f51f8ab42c4f356453b06baf28146c
+      size: 931159
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 47cda59a6d256f4e00ef277e8b6b0784
+      size: 232674
+    - path: data/processed/train.csv
+      hash: md5
+      md5: f8f51f8ab42c4f356453b06baf28146c
+      size: 931159
+    - path: src/config.py
+      hash: md5
+      md5: 3e2ff6151c31d7763cb75f064c7761b2
+      size: 1465
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 2dd6ce4885c342d8d0184be435a1b9a4
+      size: 2975
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 03f72556dcce2f3f792142ef43ffe552
+      size: 153001
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 5080c4a56f2ef887c927763b4243b0b0
+      size: 610764
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 3a9ef47302f7775002d267d0e70f0c98
+      size: 59467
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 9dc12e6c00e0ddc59a47ce79c5f741f6
+      size: 239514
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 5080c4a56f2ef887c927763b4243b0b0
+      size: 610764
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 9dc12e6c00e0ddc59a47ce79c5f741f6
+      size: 239514
+    - path: src/config.py
+      hash: md5
+      md5: 3e2ff6151c31d7763cb75f064c7761b2
+      size: 1465
+    - path: src/model_building.py
+      hash: md5
+      md5: 5d0e91b964cad63f27df06f28c8da8cd
+      size: 22217
+    params:
+      params.yaml:
+        cv_folds: 5
+        experiment_name: NYC_Taxi_DVC_Pipeline
+        measurement:
+          training_time_repeats: 2
+          prediction_n_samples: 50
+          prediction_repeats: 5
+        n_trials: 15
+        random_state: 42
+        selection:
+          max_r2_gap_pct: 8.0
+          r2_tolerance_pct: 2.0
+          weights:
+            model_size_mb: 0.4
+            training_time_seconds: 0.3
+            prediction_time_ms: 0.3
+          fallback_if_none_eligible: smallest_gap
+          gap_penalty_in_search: true
+          gap_penalty_weight: 1.0
+    outs:
+    - path: models
+      hash: md5
+      md5: b6d4336bd6f927e75fa376cf8fa80641.dir
+      size: 21109219
+      nfiles: 6
+    - path: reports/model_comparison.csv
+      hash: md5
+      md5: b20f3e1fb79ed9e283305d701a1f77d7
+      size: 524
+    - path: reports/model_comparison.md
+      hash: md5
+      md5: 58a7aee6709c219092999908e5c5ef0f
+      size: 761
+    - path: reports/model_selection.json
+      hash: md5
+      md5: 647831ef06f2c499b4e9549d9de8d327
+      size: 5540
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 03f72556dcce2f3f792142ef43ffe552
+      size: 153001
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 3a9ef47302f7775002d267d0e70f0c98
+      size: 59467
+    - path: models
+      hash: md5
+      md5: b6d4336bd6f927e75fa376cf8fa80641.dir
+      size: 21109219
+      nfiles: 6
+    - path: reports/model_selection.json
+      hash: md5
+      md5: 647831ef06f2c499b4e9549d9de8d327
+      size: 5540
+    - path: src/config.py
+      hash: md5
+      md5: 3e2ff6151c31d7763cb75f064c7761b2
+      size: 1465
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: 0463372752ee082723c4b03cac31d197
+      size: 7222
+    params:
+      params.yaml:
+        experiment_name: NYC_Taxi_DVC_Pipeline
+    outs:
+    - path: reports/evaluation_details.json
+      hash: md5
+      md5: 92148bbe2446331b77be291d69aa3d4d
+      size: 4592
+    - path: reports/metrics.json
+      hash: md5
+      md5: 907655b90eab6b059aa5b914fe9ef777
+      size: 551

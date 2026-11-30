@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>NYC Taxi MLOps Data Drift Monitoring</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; margin: 0; padding: 24px; color: #1e293b; }
+        .container { max-width: 960px; margin: 0 auto; }
+        .header { background: white; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .badge { display: inline-block; padding: 6px 14px; border-radius: 16px; color: white; font-weight: bold; font-size: 14px; background: #10b981; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+        .stat-card { background: #f1f5f9; padding: 12px; border-radius: 8px; text-align: center; }
+        .stat-num { font-size: 20px; font-weight: bold; color: #0f172a; }
+        .stat-label { font-size: 12px; color: #64748b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 style="margin: 0 0 6px 0; font-size: 24px;">NYC Taxi Production Data Drift Report</h1>
+                    <div style="color: #64748b; font-size: 13px;">Analyzed at: 2026-11-30T05:05:58.222925+00:00</div>
+                </div>
+                <div class="badge">DISTRIBUTION HEALTHY</div>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-num">16000</div>
+                    <div class="stat-label">Reference Samples</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">200</div>
+                    <div class="stat-label">Production Logs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">0 / 10</div>
+                    <div class="stat-label">Drifted Features</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">0.0%</div>
+                    <div class="stat-label">Drift Share</div>
+                </div>
+            </div>
+        </div>
+        <h2 style="font-size: 18px; margin-bottom: 12px;">Feature Drift Tests (KS &amp; Chi-Square)</h2>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">passenger_count <span style="font-weight: normal; font-size: 12px; color: #64748b;">(ks_2samp)</span></strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.9582</b></div>
+                <div>Statistic: <b style="color: #0f172a;">0.0354</b></div>
+                <div>Ref Mean: <b style='color: #0f172a;'>1.31 (&plusmn;0.75)</b></div><div>Prod Mean: <b style='color: #0f172a;'>1.22 (&plusmn;0.56)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">trip_distance <span style="font-weight: normal; font-size: 12px; color: #64748b;">(ks_2samp)</span></strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.6654</b></div>
+                <div>Statistic: <b style="color: #0f172a;">0.0509</b></div>
+                <div>Ref Mean: <b style='color: #0f172a;'>3.08 (&plusmn;4.05)</b></div><div>Prod Mean: <b style='color: #0f172a;'>3.19 (&plusmn;4.33)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">pickup_hour <span style="font-weight: normal; font-size: 12px; color: #64748b;">(ks_2samp)</span></strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.5040</b></div>
+                <div>Statistic: <b style="color: #0f172a;">0.0578</b></div>
+                <div>Ref Mean: <b style='color: #0f172a;'>14.33 (&plusmn;5.82)</b></div><div>Prod Mean: <b style='color: #0f172a;'>13.97 (&plusmn;5.92)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">is_weekend <span style="font-weight: normal; font-size: 12px; color: #64748b;">(ks_2samp)</span></strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.5695</b></div>
+                <div>Statistic: <b style="color: #0f172a;">0.0549</b></div>
+                <div>Ref Mean: <b style='color: #0f172a;'>0.26 (&plusmn;0.44)</b></div><div>Prod Mean: <b style='color: #0f172a;'>0.20 (&plusmn;0.40)</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">vendor_id <span style="font-weight: normal; font-size: 12px; color: #64748b;">(chi2)</span></strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.8396</b></div>
+                <div>Statistic: <b style="color: #0f172a;">0.3498</b></div>
+                <div>Ref Top: <b style='color: #0f172a;'>2</b></div><div>Prod Top: <b style='color: #0f172a;'>2</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">ratecode_id <span style="font-weight: normal; font-size: 12px; color: #64748b;">(chi2)</span></strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.6133</b></div>
+                <div>Statistic: <b style="color: #0f172a;">3.5667</b></div>
+                <div>Ref Top: <b style='color: #0f172a;'>1</b></div><div>Prod Top: <b style='color: #0f172a;'>1</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">store_and_fwd_flag <span style="font-weight: normal; font-size: 12px; color: #64748b;">(chi2)</span></strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.7899</b></div>
+                <div>Statistic: <b style="color: #0f172a;">0.4718</b></div>
+                <div>Ref Top: <b style='color: #0f172a;'>N</b></div><div>Prod Top: <b style='color: #0f172a;'>N</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">pu_location_id <span style="font-weight: normal; font-size: 12px; color: #64748b;">(chi2)</span></strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.9667</b></div>
+                <div>Statistic: <b style="color: #0f172a;">162.1992</b></div>
+                <div>Ref Top: <b style='color: #0f172a;'>161</b></div><div>Prod Top: <b style='color: #0f172a;'>236</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">do_location_id <span style="font-weight: normal; font-size: 12px; color: #64748b;">(chi2)</span></strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.8310</b></div>
+                <div>Statistic: <b style="color: #0f172a;">199.8789</b></div>
+                <div>Ref Top: <b style='color: #0f172a;'>236</b></div><div>Prod Top: <b style='color: #0f172a;'>161</b></div>
+            </div>
+        </div>
+        
+        <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <strong style="font-size: 16px; color: #1e293b;">time_period <span style="font-weight: normal; font-size: 12px; color: #64748b;">(chi2)</span></strong>
+                <span style="background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; font-size: 12px;">PASS</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: #64748b;">
+                <div>p-value: <b style="color: #0f172a;">0.2785</b></div>
+                <div>Statistic: <b style="color: #0f172a;">3.8471</b></div>
+                <div>Ref Top: <b style='color: #0f172a;'>afternoon</b></div><div>Prod Top: <b style='color: #0f172a;'>evening</b></div>
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>

@@ -1,0 +1,145 @@
+{
+    "DecisionTree": {
+        "best_params": {
+            "max_depth": 10,
+            "min_samples_split": 9,
+            "min_samples_leaf": 20
+        },
+        "model_size_mb": 0.054744720458984375,
+        "training_time_seconds": 0.23715229999652365,
+        "prediction_time_ms": 17.097176000243053,
+        "training_r2_pct": 77.51951218695426,
+        "validation_r2_pct": 72.76952433654851,
+        "r2_gap_pct": 4.749987850405745,
+        "train_rmse": 5.476852464184095,
+        "train_mae": 3.332860678396371,
+        "search_time_seconds": 27.111518383026123,
+        "model_path": "models/DecisionTree.pkl",
+        "eligible": true,
+        "status": "eligible_but_below_r2_tolerance"
+    },
+    "RandomForest": {
+        "best_params": {
+            "n_estimators": 100,
+            "max_depth": 14,
+            "min_samples_leaf": 10,
+            "max_features": 1.0
+        },
+        "model_size_mb": 9.768237113952637,
+        "training_time_seconds": 2.5856512499958626,
+        "prediction_time_ms": 64.20577200013213,
+        "training_r2_pct": 81.82235112059858,
+        "validation_r2_pct": 75.44735969647894,
+        "r2_gap_pct": 6.374991424119642,
+        "train_rmse": 4.924895635701377,
+        "train_mae": 2.92762591379288,
+        "search_time_seconds": 122.27993869781494,
+        "model_path": "models/RandomForest.pkl",
+        "eligible": true,
+        "selection_cost": 0.9917293880946505,
+        "status": "finalist_runner_up",
+        "finalist_rank": 4
+    },
+    "ExtraTrees": {
+        "best_params": {
+            "n_estimators": 50,
+            "max_depth": 18,
+            "min_samples_leaf": 7,
+            "max_features": 1.0
+        },
+        "model_size_mb": 9.400835990905762,
+        "training_time_seconds": 1.4305071499984479,
+        "prediction_time_ms": 48.00124200002756,
+        "training_r2_pct": 82.54260443706141,
+        "validation_r2_pct": 75.93349107609397,
+        "r2_gap_pct": 6.6091133609674415,
+        "train_rmse": 4.826339884202814,
+        "train_mae": 2.9361403445666663,
+        "search_time_seconds": 71.97314190864563,
+        "model_path": "models/ExtraTrees.pkl",
+        "eligible": true,
+        "selection_cost": 0.6709502381014067,
+        "status": "finalist_runner_up",
+        "finalist_rank": 3
+    },
+    "GradientBoosting": {
+        "best_params": {
+            "n_estimators": 75,
+            "learning_rate": 0.17254716573280354,
+            "max_depth": 5,
+            "min_samples_leaf": 13,
+            "subsample": 0.6624074561769746
+        },
+        "model_size_mb": 0.23190021514892578,
+        "training_time_seconds": 2.6299325499931,
+        "prediction_time_ms": 9.959984000015538,
+        "training_r2_pct": 81.74114237063502,
+        "validation_r2_pct": 76.87629602385778,
+        "r2_gap_pct": 4.864846346777242,
+        "train_rmse": 4.935884375973187,
+        "train_mae": 3.1053819206306845,
+        "search_time_seconds": 194.46211075782776,
+        "model_path": "models/GradientBoosting.pkl",
+        "eligible": true,
+        "selection_cost": 0.3,
+        "status": "finalist_runner_up",
+        "finalist_rank": 2
+    },
+    "HistGradientBoosting": {
+        "best_params": {
+            "max_iter": 125,
+            "learning_rate": 0.13608359795421324,
+            "max_leaf_nodes": 35,
+            "min_samples_leaf": 45,
+            "l2_regularization": 0.4921964851717835
+        },
+        "model_size_mb": 0.3378009796142578,
+        "training_time_seconds": 1.0237164499994833,
+        "prediction_time_ms": 19.364363999920897,
+        "training_r2_pct": 82.67774844119197,
+        "validation_r2_pct": 77.08479325330957,
+        "r2_gap_pct": 5.592955187882396,
+        "train_rmse": 4.807622368976449,
+        "train_mae": 2.9551281618892715,
+        "search_time_seconds": 90.27096652984619,
+        "model_path": "models/HistGradientBoosting.pkl",
+        "eligible": true,
+        "selection_cost": 0.05645181531819797,
+        "status": "champion",
+        "finalist_rank": 1
+    },
+    "champion": {
+        "model_name": "HistGradientBoosting",
+        "best_cv_r2": 0.7708479325330957,
+        "display_name": "Hist Gradient Boosting",
+        "criteria": {
+            "model_size_mb": 0.3378009796142578,
+            "training_time_seconds": 1.0237164499994833,
+            "prediction_time_ms": 19.364363999920897,
+            "training_r2_pct": 82.67774844119197,
+            "validation_r2_pct": 77.08479325330957,
+            "r2_gap_pct": 5.592955187882396,
+            "train_rmse": 4.807622368976449,
+            "train_mae": 2.9551281618892715
+        },
+        "explanation": "Hist Gradient Boosting selected: passed gap rule (< 8.0 pp); 4 finalist(s) within 2.0 pp of best validation R2 (77.08%); lowest weighted size/train-time/predict-time cost."
+    },
+    "champion_model_path": "models/model.pkl",
+    "selection_policy": {
+        "max_r2_gap_pct (strictly below)": 8.0,
+        "r2_tolerance_pct": 2.0,
+        "weights": {
+            "model_size_mb": 0.4,
+            "training_time_seconds": 0.3,
+            "prediction_time_ms": 0.3
+        },
+        "fallback_used": false,
+        "finalist_ranking": [
+            "HistGradientBoosting",
+            "GradientBoosting",
+            "ExtraTrees",
+            "RandomForest"
+        ],
+        "selection_data": "training data only (CV validation); test set untouched"
+    }
+}
